@@ -50,6 +50,13 @@ nav .fab{flex:none;width:60px;height:60px;border-radius:50%;background:var(--mr)
 @keyframes orb{0%{transform:rotate(225deg);opacity:1;animation-timing-function:ease-out}7%{transform:rotate(345deg);animation-timing-function:linear}30%{transform:rotate(455deg);animation-timing-function:ease-in-out}39%{transform:rotate(690deg);animation-timing-function:linear}70%{transform:rotate(815deg);opacity:1;animation-timing-function:ease-out}75%{transform:rotate(945deg);animation-timing-function:ease-out}76%{transform:rotate(945deg);opacity:0}100%{transform:rotate(945deg);opacity:0}}
 .lk{position:fixed;inset:0;z-index:98;background:linear-gradient(180deg,#8c2238,#2e0712);color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}.lk input{max-width:320px;text-align:center}.lk p{max-width:340px;margin:6px 0}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7a1f33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IZH-IURAN">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0"><symbol id="lg" viewBox="0 0 100 100"><clipPath id="cc"><circle cx="50" cy="50" r="44"/></clipPath><circle cx="50" cy="50" r="48" fill="#fff"/><g clip-path="url(#cc)"><rect width="100" height="100" fill="#ffe9a8"/><circle cx="76" cy="26" r="9" fill="#f2c200"/><path d="M0 70Q30 62 50 68T100 66V100H0z" fill="#5e9a32"/><path d="M0 78Q40 70 100 78V100H0z" fill="#3d6b1f"/><rect x="12" y="55" width="24" height="22" fill="#e0a93a"/><polygon points="8,56 24,41 40,56" fill="#a8324a"/><rect x="18" y="62" width="6" height="8" fill="#7a1f33"/><rect x="64" y="55" width="24" height="22" fill="#e0a93a"/><polygon points="60,56 76,41 92,56" fill="#a8324a"/><rect x="73" y="62" width="6" height="8" fill="#7a1f33"/><rect x="31" y="48" width="38" height="30" fill="#fff8e1" stroke="#7a1f33" stroke-width="2"/><rect x="60" y="30" width="6" height="12" fill="#4a0f1d"/><polygon points="25,50 50,26 75,50" fill="#7a1f33"/><rect x="45" y="60" width="10" height="18" rx="2" fill="#7a1f33"/><circle cx="53" cy="69" r="1" fill="#f2c200"/><rect x="35" y="55" width="7" height="7" fill="#f2c200" stroke="#7a1f33"/><rect x="58" y="55" width="7" height="7" fill="#f2c200" stroke="#7a1f33"/><circle cx="26" cy="78" r="6" fill="#4f8a2a"/><circle cx="76" cy="79" r="6" fill="#4f8a2a"/><text x="50" y="91" font-size="10" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,sans-serif">IZH</text></g><circle cx="50" cy="50" r="46" fill="none" stroke="#f2c200" stroke-width="3"/></symbol></svg>
@@ -160,5 +167,6 @@ function lcard(){var s=lstat();return '<div class="card"><b>Lisensi</b><p>Status
 load();render();
 var msgs=['Memeriksa data warga…','Memuat kartu iuran…','Menyiapkan rekap & kas…'],t0=Date.now(),iv=setInterval(function(){var p=Math.min(100,Math.floor((Date.now()-t0)/70));document.getElementById('spp').textContent=p+'%';if(p<100)document.getElementById('spt').textContent=msgs[Math.min(2,Math.floor(p/34))];else{document.getElementById('spt').textContent='✓ IZH-IURAN siap dipakai';clearInterval(iv);setTimeout(function(){var s=document.getElementById('sp');s.classList.add('h');document.getElementById('tkb').classList.add('s');setTimeout(function(){s.remove()},600)},500)}},50);
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
 </html>
